@@ -6,7 +6,7 @@
   "description": "Skill de prueba segura para verificar el análisis e instalación de paquetes declarativos en Katia.",
   "publisher": {
     "name": "Gio Digital",
-    "repository": "https://github.com/gio09062009-droid/katia-skill-demo"
+    "repository": "gio09062009-droid/katia-skill-demo"
   },
   "categories": [
     "documents"
