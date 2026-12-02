@@ -1,0 +1,28 @@
+name: Test Katia Skill analysis
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze-demo-skill:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Katia Brain analysis endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=$(curl -sS -o response.json -w '%{http_code}' \
+            -X POST 'https://katia-braine.gio09062009.workers.dev/skills/analyze' \
+            -H 'Content-Type: application/json' \
+            -H 'Accept: application/json' \
+            -H 'Origin: https://gio09062009-droid.github.io' \
+            --data '{"owner":"gio09062009-droid","repo":"katia-skill-demo","ref":"main"}')
+          echo "HTTP_STATUS=$status"
+          echo "RESPONSE:"
+          cat response.json
+          test "$status" = "200"
